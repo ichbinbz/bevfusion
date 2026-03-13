@@ -257,7 +257,7 @@ class LoadBEVSegmentation:
         self.patch_size = (patch_h, patch_w)
         self.canvas_size = (canvas_h, canvas_w)
         self.classes = classes
-
+        print(f"BEVSegmentation: patch_size={self.patch_size}, canvas_size={self.canvas_size}")
         self.maps = {}
         for location in LOCATIONS:
             self.maps[location] = NuScenesMap(dataset_root, location)

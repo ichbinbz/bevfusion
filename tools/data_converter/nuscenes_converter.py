@@ -174,6 +174,8 @@ def _fill_trainval_infos(nusc,
         cs_record = nusc.get('calibrated_sensor',
                              sd_rec['calibrated_sensor_token'])
         pose_record = nusc.get('ego_pose', sd_rec['ego_pose_token'])
+        scene_record = nusc.get('scene', sample['scene_token'])
+        log_record = nusc.get('log', scene_record['log_token'])
         lidar_path, boxes, _ = nusc.get_sample_data(lidar_token)
 
         mmcv.check_file_exist(lidar_path)
@@ -188,6 +190,7 @@ def _fill_trainval_infos(nusc,
             'lidar2ego_rotation': cs_record['rotation'],
             'ego2global_translation': pose_record['translation'],
             'ego2global_rotation': pose_record['rotation'],
+            'location': log_record['location'],
             'timestamp': sample['timestamp'],
             'prev_token': sample['prev']
         }

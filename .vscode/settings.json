@@ -1,0 +1,17 @@
+{
+    "python-envs.defaultEnvManager": "ms-python.python:conda",
+    "python-envs.defaultPackageManager": "ms-python.python:conda",
+    // 告诉 VS Code 代理的正确地址
+    "http.proxy": "http://host.docker.internal:7897",
+    
+    // 允许插件使用代理（非常关键）
+    "http.proxySupport": "on",
+    
+    // 关闭严格的 SSL 证书校验，防止代理的自签证书导致 Copilot 报错
+    "http.proxyStrictSSL": false,
+
+    // 针对 GitHub Copilot 的终极强制代理设置
+    "github.copilot.advanced": {
+        "debug.overrideProxyUrl": "http://host.docker.internal:7897"
+    }
+}

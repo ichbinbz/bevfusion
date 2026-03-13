@@ -10,7 +10,11 @@ from mmcv.parallel import MMDistributedDataParallel
 from mmcv.runner import load_checkpoint
 from torchpack import distributed as dist
 from torchpack.utils.config import configs
-from torchpack.utils.tqdm import tqdm
+
+try:
+    from torchpack.utils.tqdm import tqdm
+except ImportError:
+    from tqdm import tqdm
 
 from mmdet3d.core import LiDARInstance3DBoxes
 from mmdet3d.core.utils import visualize_camera, visualize_lidar, visualize_map
@@ -85,7 +89,7 @@ def main() -> None:
 
         if args.mode == "pred":
             with torch.inference_mode():
-                outputs = model(**data)
+                outputs = model(return_loss=False, rescale=True, **data)
 
         if args.mode == "gt" and "gt_bboxes_3d" in data:
             bboxes = data["gt_bboxes_3d"].data[0][0].tensor.numpy()
@@ -123,7 +127,7 @@ def main() -> None:
 
         if args.mode == "gt" and "gt_masks_bev" in data:
             masks = data["gt_masks_bev"].data[0].numpy()
-            masks = masks.astype(np.bool)
+            masks = masks.astype(bool)
         elif args.mode == "pred" and "masks_bev" in outputs[0]:
             masks = outputs[0]["masks_bev"].numpy()
             masks = masks >= args.map_score

@@ -216,12 +216,14 @@ class NuScenesDataset(Custom3DDataset):
             sweeps=info["sweeps"],
             timestamp=info["timestamp"],
             location=info.get('location', None), 
-            radar=info.get('radars', None), 
         )
+
+        if self.modality.get("use_radar", False):
+            data["radar"] = info.get("radars", None)
 
         if data['location'] is None:
             data.pop('location')
-        if data['radar'] is None:
+        if data.get('radar', None) is None and 'radar' in data:
             data.pop('radar')
 
         # ego to global transform

@@ -1,0 +1,40 @@
+// For format details, see https://aka.ms/devcontainer.json. For config options, see the
+// README at: https://github.com/devcontainers/templates/tree/main/src/python
+{
+	"name": "Python 3",
+	// Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
+	"image": "bevfusion",
+
+	"containerEnv": {
+        "HTTP_PROXY": "http://172.17.0.1:7897",
+        "HTTPS_PROXY": "http://172.17.0.1:7897",
+        "ALL_PROXY": "socks5://172.17.0.1:7897", // 如果你的代理支持 socks5
+        "NO_PROXY": "localhost,127.0.0.1"
+    },
+	"customizations": {
+        "vscode": {
+            "settings": {
+                "http.proxy": "http://172.17.0.1:7897",
+                "http.proxySupport": "on",
+                "http.proxyStrictSSL": false,
+                "github.copilot.advanced": {
+                    "debug.overrideProxyUrl": "http://172.17.0.1:7897"
+                }
+            }
+        }
+    }	
+	// Features to add to the dev container. More info: https://containers.dev/features.
+	// "features": {},
+
+	// Use 'forwardPorts' to make a list of ports inside the container available locally.
+	// "forwardPorts": [],
+
+	// Use 'postCreateCommand' to run commands after the container is created.
+	// "postCreateCommand": "pip3 install --user -r requirements.txt",
+
+	// Configure tool-specific properties.
+	// "customizations": {},
+
+	// Uncomment to connect as root instead. More info: https://aka.ms/dev-containers-non-root.
+	// "remoteUser": "root"
+}
